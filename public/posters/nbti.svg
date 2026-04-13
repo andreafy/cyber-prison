@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#20180f"/>
+  <g fill="#d7b17b" opacity=".75">
+    <rect x="180" y="180" width="220" height="160"/>
+    <rect x="460" y="180" width="220" height="160"/>
+    <rect x="740" y="180" width="220" height="160"/>
+    <rect x="320" y="390" width="220" height="160"/>
+    <rect x="600" y="390" width="220" height="160"/>
+  </g>
+  <text x="170" y="730" fill="#f8ebd3" font-size="102" font-family="monospace">NBTI</text>
+</svg>

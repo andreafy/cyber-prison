@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#1e1610"/>
+  <g stroke="#e8c792" stroke-width="8" fill="none" opacity=".65">
+    <circle cx="600" cy="400" r="280"/>
+    <circle cx="600" cy="400" r="210"/>
+    <circle cx="600" cy="400" r="140"/>
+  </g>
+  <path d="M160 180 L1040 620" stroke="#f2dbb3" stroke-width="20" opacity=".6"/>
+  <text x="120" y="730" fill="#f5e7cb" font-size="92" font-family="monospace">ADHD FOCUS</text>
+</svg>

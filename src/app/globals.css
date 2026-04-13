@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --prison-bg: #0a0c10;
+}
+
+body {
+  @apply bg-prison-void text-zinc-200 antialiased;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(0, 240, 160, 0.06), transparent),
+    linear-gradient(180deg, #0d1018 0%, var(--prison-bg) 40%);
+  min-height: 100vh;
+}
+
+/* Subtle grid floor */
+.prison-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(rgba(0, 240, 160, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 160, 0.03) 1px, transparent 1px);
+}

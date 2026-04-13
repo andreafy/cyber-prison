@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#1a130d"/>
+  <rect x="180" y="170" width="840" height="420" fill="#3e2d1c" stroke="#c39d6b" stroke-width="10"/>
+  <g stroke="#f0d8af" stroke-width="8" opacity=".6">
+    <path d="M220 460 q120 -80 240 0 t240 0 t240 0" fill="none"/>
+    <path d="M220 520 q120 -80 240 0 t240 0 t240 0" fill="none"/>
+  </g>
+  <text x="130" y="730" fill="#f6e8cf" font-size="86" font-family="monospace">ECHO DESK</text>
+</svg>

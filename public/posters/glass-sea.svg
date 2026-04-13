@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47311f"/><stop offset="1" stop-color="#1a140f"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sea)"/>
+  <path d="M0 430 C130 390 260 470 390 430 C520 390 650 470 780 430 C910 390 1040 470 1200 430" stroke="#e9cfa0" stroke-width="16" fill="none" opacity=".7"/>
+  <path d="M0 520 C130 480 260 560 390 520 C520 480 650 560 780 520 C910 480 1040 560 1200 520" stroke="#f1dfbd" stroke-width="14" fill="none" opacity=".55"/>
+  <text x="85" y="730" fill="#f7e9d0" font-size="78" font-family="monospace">SEA OF STANDUP</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#21180f"/>
+  <rect x="340" y="120" width="520" height="560" rx="48" fill="#5b4127" stroke="#e4c48f" stroke-width="12"/>
+  <path d="M430 260 h340 M430 340 h250 M430 420 h300 M430 500 h220" stroke="#f2dfbc" stroke-width="18" opacity=".75"/>
+  <text x="110" y="740" fill="#f5e9d1" font-size="82" font-family="monospace">MOBILE REBUILD</text>
+</svg>
