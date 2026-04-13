@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { inmates, sentenceLabels, type Inmate, type Sentence } from "@/data/inmates";
 import { siteConfig } from "@/config/site";
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 function Badge({ sentence, stamp = false }: { sentence: Sentence; stamp?: boolean }) {
   const label = sentenceLabels[sentence].zh;
@@ -56,7 +57,8 @@ const sentenceDescriptors: Record<Sentence, string[]> = {
 };
 
 function Cell({ inmate, onSelect }: { inmate: Inmate; onSelect: () => void }) {
-  const displayId = `ID-${inmate.id.padStart(3, "0")}`;
+  const displayId =
+    /^\d+$/.test(inmate.id) ? `ID-${inmate.id.padStart(3, "0")}` : `ID-${inmate.id.slice(-6).toUpperCase()}`;
   const descriptors = sentenceDescriptors[inmate.sentence];
   const titleColors = [
     "text-[#7dd3fc]",
@@ -67,7 +69,8 @@ function Cell({ inmate, onSelect }: { inmate: Inmate; onSelect: () => void }) {
     "text-[#f9a8d4]",
     "text-[#fdba74]",
   ];
-  const titleColorClass = titleColors[Number.parseInt(inmate.id, 10) % titleColors.length];
+  const hash = inmate.id.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const titleColorClass = titleColors[hash % titleColors.length];
 
   return (
     <motion.button
@@ -137,6 +140,23 @@ function Cell({ inmate, onSelect }: { inmate: Inmate; onSelect: () => void }) {
 export function PrisonScene() {
   const [selected, setSelected] = useState<Inmate | null>(null);
   const [applyOpen, setApplyOpen] = useState(false);
+  const [displayedInmates, setDisplayedInmates] = useState<Inmate[]>(inmates);
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await fetch("/api/inmates");
+        if (!res.ok) return;
+        const data = (await res.json()) as { inmates?: Inmate[] };
+        if (Array.isArray(data.inmates) && data.inmates.length > 0) {
+          setDisplayedInmates(data.inmates);
+        }
+      } catch {
+        // Keep local static list when API is unavailable.
+      }
+    };
+    void load();
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-hidden prison-grid">
@@ -192,7 +212,7 @@ export function PrisonScene() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 pb-6 pt-2 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
-          {inmates.map((inmate, i) => (
+          {displayedInmates.map((inmate, i) => (
             <motion.div
               key={inmate.id}
               initial={{ opacity: 0, y: 16 }}
@@ -205,17 +225,24 @@ export function PrisonScene() {
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-3 border-t border-prison-iron/25 pt-8">
-          <p className="text-center font-mono text-sm text-zinc-400">
-            想让自己的项目也进牢房？当前页面<strong className="text-zinc-300">没有在网页里填表提交的入口</strong>
-            （名单是静态配置的），所以底下不会出现「一键申请」按钮——点下面按钮可看具体怎么登记。
+          <p className="text-center font-mono text-sm text-zinc-300">
+            想让自己的项目也进牢房？现在支持在线提交，点「立即登记项目」填写后即可自动上墙。
           </p>
-          <button
-            type="button"
-            onClick={() => setApplyOpen(true)}
-            className="rounded-lg border border-prison-neon/40 bg-prison-neon/10 px-4 py-2 font-mono text-sm text-prison-neon shadow-bars transition hover:bg-prison-neon/15"
-          >
-            查看登记方式
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/submit"
+              className="rounded-lg border border-prison-neon/40 bg-prison-neon/10 px-4 py-2 font-mono text-sm text-prison-neon shadow-bars transition hover:bg-prison-neon/15"
+            >
+              立即登记项目（在线）
+            </Link>
+            <button
+              type="button"
+              onClick={() => setApplyOpen(true)}
+              className="rounded-lg border border-zinc-600 px-4 py-2 font-mono text-sm text-zinc-300 transition hover:bg-zinc-800/40"
+            >
+              查看登记说明
+            </button>
+          </div>
           <p className="max-w-xl text-center font-mono text-[10px] leading-relaxed text-zinc-600">
             若你懂代码：可在仓库里编辑{" "}
             <code className="text-prison-cold/90">src/data/inmates.ts</code> 后部署；这句话是给维护者看的，普通同事请用上面的说明。
@@ -292,15 +319,13 @@ export function PrisonScene() {
             </div>
             <ol className="mt-4 list-decimal space-y-3 pl-5 font-mono text-sm leading-relaxed text-zinc-400 marker:text-zinc-600">
               <li>
-                本页是<strong className="text-zinc-300">展示名单</strong>
-                ，数据写在网站配置里，所以<strong className="text-zinc-300">没有</strong>像招聘网站那样的在线表单入口——之前那句「编辑
-                inmates.ts」是在提示程序员改代码，容易让人困惑，已改成这份说明。
+                现在支持在线登记：打开首页下方「立即登记项目」，填写项目名、罪名、刑期、收监日期后即可提交。
               </li>
               <li>
                 <strong className="text-zinc-300">公司内部同事：</strong>
-                把项目名称、一句「罪名」梗、希望标注的刑期类型、收监年月发给负责人
+                若你希望人工把关，也可以把项目名称、一句「罪名」梗、希望标注的刑期类型、收监年月发给负责人
                 {siteConfig.applyChannelHint ? `（${siteConfig.applyChannelHint}）` : "（由你们指定对接人）"}
-                ，由对方更新名单后重新发布页面。
+                ，由对方统一审核。
               </li>
               {(siteConfig.applyFormUrl || siteConfig.applyEmail) && (
                 <li>
@@ -328,10 +353,10 @@ export function PrisonScene() {
                 </li>
               )}
               <li>
-                <strong className="text-zinc-300">有代码仓库权限的同事：</strong>
-                在{" "}
+                <strong className="text-zinc-300">技术同事：</strong>
+                仍可直接修改{" "}
                 <code className="rounded bg-black/40 px-1 text-prison-cold/90">src/data/inmates.ts</code>{" "}
-                里新增一条数据，合并后部署即可；也可提 Pull Request 给维护者合并。
+                提交代码，适合批量维护历史项目。
               </li>
             </ol>
           </motion.div>
